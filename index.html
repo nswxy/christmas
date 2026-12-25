@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>圣诞节快乐</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:radial-gradient(circle at top,#183c48,#06131f 75%);
+  min-height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  font-family:"Microsoft YaHei",sans-serif;
+}
+.container{text-align:center;position:relative;z-index:2}
+h1{
+  font-size:30px;
+  color:#ffe8a3;
+  text-shadow:0 0 20px gold;
+  margin-bottom:12px;
+}
+.tree{position:relative;width:280px;height:390px;margin:auto}
+.star{
+  position:absolute;top:0;left:50%;
+  transform:translateX(-50%);
+  color:#ffe46b;font-size:48px;
+  animation:glow 1.5s infinite alternate;
+}
+.layer{
+  position:absolute;left:50%;
+  transform:translateX(-50%);
+  width:0;height:0;
+  border-left:var(--w) solid transparent;
+  border-right:var(--w) solid transparent;
+  border-bottom:var(--h) solid #087447;
+  filter:drop-shadow(0 0 8px #0caa66);
+}
+.l1{top:52px;--w:65px;--h:105px}
+.l2{top:115px;--w:95px;--h:125px}
+.l3{top:195px;--w:125px;--h:145px}
+.trunk{
+  position:absolute;top:325px;left:50%;
+  transform:translateX(-50%);
+  width:35px;height:55px;background:#85502c;
+}
+.lights{
+  position:absolute;inset:50px 30px 25px;
+}
+.light{
+  position:absolute;width:10px;height:10px;
+  border-radius:50%;
+  animation:glow 1s infinite alternate;
+}
+@keyframes glow{
+  from{filter:brightness(.7);opacity:.6}
+  to{filter:brightness(1.8);opacity:1}
+}
+.message{
+  margin-top:15px;
+  font-size:17px;
+  color:#ffe8bd;
+  line-height:2;
+}
+button{
+  margin-top:20px;
+  padding:13px 28px;
+  border:0;border-radius:30px;
+  background:linear-gradient(45deg,#d9a441,#fff0a8);
+  color:#593a0b;font-size:16px;
+  cursor:pointer;
+  box-shadow:0 0 20px #e9bd55;
+}
+#surprise{
+  margin-top:20px;
+  color:#ffdf9b;
+  font-size:18px;
+  display:none;
+  line-height:1.8;
+}
+.snow{
+  position:fixed;top:-10px;
+  color:white;pointer-events:none;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg)}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🎄 Merry Christmas 🎄</h1>
+
+  <div class="tree">
+    <div class="star">★</div>
+    <div class="layer l1"></div>
+    <div class="layer l2"></div>
+    <div class="layer l3"></div>
+    <div class="trunk"></div>
+    <div class="lights" id="lights"></div>
+  </div>
+
+  <div class="message">
+    ❄️ 圣诞节快乐 ❄️<br>
+    愿这个冬天，有惊喜，也有温暖。
+  </div>
+
+  <button onclick="showSurprise()">🎁 点击打开圣诞礼物</button>
+
+  <div id="surprise">
+    ✨ 圣诞节快乐！✨<br>
+    愿每一个平凡的日子<br>
+    都有值得期待的小美好。<br>
+    ❤️ 未来的日子也要继续开心！
+  </div>
+</div>
+
+<script>
+// 创建彩灯
+const lights=document.getElementById("lights");
+const colors=["#ff4141","#ffdf52","#55eaff","#ff8be9","#ffffff"];
+
+for(let i=0;i<35;i++){
+  const light=document.createElement("div");
+  light.className="light";
+  light.style.left=(15+Math.random()*70)+"%";
+  light.style.top=(Math.random()*95)+"%";
+  light.style.background=colors[i%colors.length];
+  light.style.boxShadow="0 0 12px "+colors[i%colors.length];
+  light.style.animationDelay=Math.random()*2+"s";
+  lights.appendChild(light);
+}
+
+// 飘雪效果
+for(let i=0;i<55;i++){
+  const snow=document.createElement("div");
+  snow.className="snow";
+  snow.innerHTML="❄";
+  snow.style.left=Math.random()*100+"vw";
+  snow.style.fontSize=(10+Math.random()*15)+"px";
+  snow.style.opacity=Math.random();
+  snow.style.animationDuration=(5+Math.random()*8)+"s";
+  snow.style.animationDelay=Math.random()*8+"s";
+  document.body.appendChild(snow);
+}
+
+// 礼物按钮
+function showSurprise(){
+  const box=document.getElementById("surprise");
+  box.style.display="block";
+}
+</script>
+</body>
+</html>
